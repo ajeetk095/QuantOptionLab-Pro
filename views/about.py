@@ -7,23 +7,28 @@ from email.message import EmailMessage
 
 import streamlit as st
 
-from optionlab.config import GITHUB, LINKEDIN
+from optionlab.config import ASSETS_DIR, GITHUB, LINKEDIN
 
 
 st.title("👨‍💻 About & Contact")
-
-PHOTO = "https://media.licdn.com/dms/image/v2/D5603AQHv97cmwfVvxQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1692917722661?e=1796256000&v=beta&t=rtYuIUh4p9Oh01mJNFIYKD-86EL0vjqA3UoFGVO640E"
 
 profile_col, contact_col = st.columns([1, 1], gap="large")
 
 with profile_col:
     st.subheader("About the Developer")
-    st.markdown(f"""<div class="info-card" style="text-align:center">
-      <img src="{PHOTO}" style="width:140px;height:140px;border-radius:50%;object-fit:cover;
-           border:3px solid var(--accent);margin-bottom:.6rem">
-      <h3>Ajeet Kumar</h3>
-      <div class="section-note">Quantitative Finance Professional<br>Bangalore, India</div>
-      </div>""", unsafe_allow_html=True)
+    developer_photo = ASSETS_DIR / "ajeet_img.png"
+    if developer_photo.is_file():
+        st.image(developer_photo, width=180, caption="Ajeet Kumar")
+    else:
+        st.info("Developer photo is not available in this deployment.")
+
+    st.markdown(
+        '''<div class="info-card" style="text-align:center">
+        <h3>Ajeet Kumar</h3>
+        <div class="section-note">Quantitative Finance Professional<br>Bangalore, India</div>
+        </div>''',
+        unsafe_allow_html=True,
+    )
 
     st.markdown(
         "Hi, I'm **Ajeet Kumar** — a quantitative finance professional based in Bangalore. I hold a "
