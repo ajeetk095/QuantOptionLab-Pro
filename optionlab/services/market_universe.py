@@ -1,7 +1,7 @@
 """Curated liquid-company and benchmark ticker universes for the market selectors.
 
-The lists are a stable convenience universe, not a live market-cap ranking. Quote and
-history data are fetched on demand from Yahoo Finance through yfinance and can be delayed.
+The lists are stable convenience universes, not live market-cap rankings. Quote and
+history data are fetched on demand and provider availability or quote delay can vary.
 """
 
 GLOBAL_TOP_100 = tuple("""
@@ -27,8 +27,21 @@ BAJAJ-AUTO.NS UPL.NS SHREECEM.NS DLF.NS LTIM.NS BEL.NS HAL.NS PFC.NS RECLTD.NS B
 CANBK.NS UNIONBANK.NS IDFCFIRSTB.NS FEDERALBNK.NS BANDHANBNK.NS CHOLAFIN.NS MUTHOOTFIN.NS SHRIRAMFIN.NS JIOFIN.NS IRFC.NS
 GAIL.NS INDIGO.NS ZOMATO.NS TRENT.NS PERSISTENT.NS COFORGE.NS MPHASIS.NS POLYCAB.NS DIXON.NS CUMMINSIND.NS
 PIDILITIND.NS GODREJCP.NS DABUR.NS MARICO.NS BERGEPAINT.NS HAVELLS.NS VOLTAS.NS SIEMENS.NS ABB.NS BOSCHLTD.NS
-APOLLOTYRE.NS TVSMOTOR.NS ASHOKLEY.NS LUPIN.NS AUROPHARMA.NS MAXHEALTH.NS ICICIGI.NS HDFCAMC.NS NAUKRI.NS
+APOLLOTYRE.NS TVSMOTOR.NS ASHOKLEY.NS LUPIN.NS AUROPHARMA.NS MAXHEALTH.NS ICICIGI.NS HDFCAMC.NS NAUKRI.NS PAYTM.NS
 """.split())
+
+# Remove accidental duplicates and keep the company universes exactly 100 entries.
+INDIA_TOP_100 = tuple(dict.fromkeys(INDIA_TOP_100))
+if len(INDIA_TOP_100) != 100:
+    raise RuntimeError(
+        f"INDIA_TOP_100 must contain exactly 100 unique NSE symbols; found {len(INDIA_TOP_100)}"
+    )
+
+GLOBAL_TOP_100 = tuple(dict.fromkeys(GLOBAL_TOP_100))
+if len(GLOBAL_TOP_100) != 100:
+    raise RuntimeError(
+        f"GLOBAL_TOP_100 must contain exactly 100 unique symbols; found {len(GLOBAL_TOP_100)}"
+    )
 
 GLOBAL_INDICES = ("^GSPC", "^IXIC", "^DJI", "^FTSE", "^GDAXI", "^N225", "^HSI")
 INDIA_INDICES = ("^NSEI", "^BSESN")
@@ -38,6 +51,3 @@ MARKET_UNIVERSES = {
 }
 CURRENCY = {"Global markets": "USD", "India": "INR"}
 CURRENCY_SYMBOL = {"Global markets": "$", "India": "₹"}
-
-assert len(GLOBAL_TOP_100) == 100
-assert len(INDIA_TOP_100) == 100
