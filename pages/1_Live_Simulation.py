@@ -70,7 +70,7 @@ with tab_sim:
                                  num_paths=n_sims, num_steps=steps, seed=seed)
         st.dataframe(pd.DataFrame({
             "Option": ["Call", "Put"], "Delta": [round(d_c, 4), round(d_p, 4)],
-            "Gamma": [round(g_c, 4), round(g_p, 4)]}), use_container_width=True)
+            "Gamma": [round(g_c, 4), round(g_p, 4)]}), width="stretch")
 
     with colR:
         st.subheader("💥 Merton — Jump-Diffusion")
@@ -87,7 +87,7 @@ with tab_sim:
                                    num_paths=n_sims, seed=seed)
         st.dataframe(pd.DataFrame({
             "Option": ["Call", "Put"], "Delta": [round(md_c, 4), round(md_p, 4)],
-            "Gamma": [round(mg_c, 4), round(mg_p, 4)]}), use_container_width=True)
+            "Gamma": [round(mg_c, 4), round(mg_p, 4)]}), width="stretch")
 
     st.divider()
     st.subheader("🇺🇸 American Call (CRR binomial tree) & 🚧 Barrier Options")
@@ -106,7 +106,7 @@ with tab_sim:
         rows.append({"Model": name, "|C − P|": round(lhs, 4),
                      "S₀ − K·e^(−rT)": round(rhs, 4), "Gap": round(disc, 4),
                      "Holds (< 0.05)": "✅ Yes" if holds else "❌ No"})
-    st.dataframe(pd.DataFrame(rows), use_container_width=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch")
     st.caption("Parity holding within Monte Carlo noise confirms both engines are internally consistent.")
 
 # --------------------------- payoff / paths ---------------------------------
@@ -129,7 +129,7 @@ with tab_payoff:
     fig.update_layout(barmode="overlay", height=430,
                       title="Distribution of terminal stock prices (T = %.2f yr)" % T,
                       xaxis_title="Terminal stock price S_T ($)", yaxis_title="Frequency")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     sample = S_h[np.random.RandomState(0).choice(len(S_h), 25, replace=False)]
     fig2 = go.Figure()
@@ -140,14 +140,14 @@ with tab_payoff:
     fig2.add_hline(y=K, line_dash="dash", line_color="#e17055")
     fig2.update_layout(height=430, title="Sample Heston price paths (25 of the simulation)",
                        xaxis_title="Time (years)", yaxis_title="Stock price ($)")
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width="stretch")
 
 # --------------------------- strike sweep -----------------------------------
 with tab_strikes:
     st.subheader("Q12 — Call prices across 7 equally spaced moneyness strikes")
     from utils.pricing import strike_sweep
     df = strike_sweep(S0, r, T, rho, lamb, n_sims, steps, seed)
-    st.dataframe(df, use_container_width=True)
+    st.dataframe(df, width="stretch")
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=df["Strike (K)"], y=df["Heston Call Price"],
                              mode="lines+markers", name="Heston", line=dict(color="#6C5CE7", width=3)))
@@ -155,7 +155,7 @@ with tab_strikes:
                              mode="lines+markers", name="Merton", line=dict(color="#e17055", width=3)))
     fig.update_layout(height=430, title="Call price vs strike — Heston vs Merton",
                       xaxis_title="Strike price ($)", yaxis_title="Call price ($)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.divider()
 st.markdown(
