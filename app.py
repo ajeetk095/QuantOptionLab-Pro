@@ -115,7 +115,7 @@ def live_market_pulse():
                        annotation_text=f"Strike ${K:.0f}")
     hist_fig.update_layout(height=330, title="Monte Carlo terminal price distribution (live inputs)",
                            xaxis_title="Terminal stock price ($)", yaxis_title="Frequency")
-    st.plotly_chart(hist_fig, use_container_width=True)
+    st.plotly_chart(hist_fig, width="stretch")
 
     sc1, sc2, sc3 = st.columns(3)
     sc1.metric("P(−10% move by horizon)", f"{sim['prob_down_10'] * 100:.1f}%")
