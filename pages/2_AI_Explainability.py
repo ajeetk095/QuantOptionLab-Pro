@@ -76,7 +76,7 @@ with tab1:
     fig.update_layout(barmode="overlay", height=420,
                       title="Impact on Merton call price ($ change vs base case)",
                       xaxis_title="Δ price ($)", yaxis_title="Input factor")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     best = imp.iloc[-1]
     st.info(f"💡 **Most influential factor:** **{best['Factor']}** (total swing "
             f"${best['Total swing']:.2f}). This is the input the model 'relies on' most — "
@@ -107,7 +107,7 @@ with tab2:
                       xaxis_title="Spot price ($)",
                       yaxis=dict(title="Delta"),
                       yaxis2=dict(title="Gamma", overlaying="y", side="right"))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     st.markdown('<div class="section-note">Delta rises toward 1 as the call moves in-the-money; '
                 'gamma peaks near the ATM point where curvature is largest — exactly where '
                 'hedging is hardest.</div>', unsafe_allow_html=True)
@@ -121,7 +121,7 @@ with tab3:
         calls.append(heston_price(S0, K, r, T, rr, "call", num_paths=n_sims, seed=seed))
         puts.append(heston_price(S0, K, r, T, rr, "put", num_paths=n_sims, seed=seed))
     df_rho = pd.DataFrame({"ρ": rhos, "Call price ($)": calls, "Put price ($)": puts})
-    st.dataframe(df_rho.round(2), use_container_width=True)
+    st.dataframe(df_rho.round(2), width="stretch")
 
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=df_rho["ρ"], y=df_rho["Call price ($)"], name="Call",
@@ -130,7 +130,7 @@ with tab3:
                              line=dict(color="#e17055", width=3), mode="lines+markers"))
     fig.update_layout(height=420, title="ATM option prices vs spot–volatility correlation",
                       xaxis_title="Correlation ρ", yaxis_title="Option price ($)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     st.info("💡 A more negative ρ (stronger leverage effect: price falls → volatility spikes) "
             "raises put values and left-tail risk — the stochastic-volatility explanation of "
             "the volatility skew.")
@@ -159,7 +159,7 @@ with tab4:
         table.append({"Scenario": scenario, "Call price ($)": round(value, 2),
                       "Δ vs base ($)": round(value - base, 2)})
     if table:
-        st.dataframe(pd.DataFrame(table), use_container_width=True)
+        st.dataframe(pd.DataFrame(table), width="stretch")
         st.markdown('<div class="section-note">Recommendation logic mirrors the research report: '
                     'in high-jump or high-volatility states, downside protection (puts) becomes '
                     'expensive quickly — hedge before stress arrives, not after.</div>',
