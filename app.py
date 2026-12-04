@@ -184,9 +184,10 @@ with c1:
 with c2:
     st.page_link("pages/6_Research_Report.py", label="📄 View Report", icon="📄")
 with c3:
-    st.page_link("pages/7_Presentation.py", label="🎞️ Presentation", icon="🎞️")
+    st.page_link("pages/8_Presentation.py", label="🎞️ Presentation", icon="🎞️")
 with c4:
-    st.page_link("pages/8_About_Developer.py", label="👨‍💻 Connect", icon="🤝")
+    st.page_link("pages/7_About_Developer.py", label="👨‍💻 Connect", icon="🤝")
+
 
 st.divider()
 
