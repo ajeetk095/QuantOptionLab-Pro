@@ -2,7 +2,8 @@
 
 import streamlit as st
 
-from utils.theme import apply_theme, render_badge_bar
+from optionlab.config import ASSETS_DIR
+
 
 SUMMARY_MD = """OptionLab Pro — Research Summary
 
@@ -14,16 +15,13 @@ Merton ATM call/put $5.10/$9.52 (lambda=0.75) and $5.74/$6.52 (lambda=0.25);
 put-call parity holds in all cases (gaps ~$0.02); up-and-in call $2.56 vs $4.19
 vanilla (-39%); down-and-in put $3.52 vs $9.52 vanilla."""
 
-st.set_page_config(page_title="Research Report — OptionLab Pro", page_icon="📄", layout="wide")
-apply_theme()
-render_badge_bar()
 st.title("📄 Research Report")
 st.caption("Group Work Project #2 · Group 9450 · MScFE 620: Derivative Pricing · WorldQuant University")
 
 col1, col2 = st.columns(2)
 with col1:
     try:
-        with open("reports/GPW2_9450_report-1.pdf", "rb") as f:
+        with open(ASSETS_DIR / "reports" / "GPW2_9450_report.pdf", "rb") as f:
             st.download_button("⬇️ Download full report (PDF)", f.read(),
                                "GPW2_9450_report.pdf", "application/pdf",
                                width="stretch")

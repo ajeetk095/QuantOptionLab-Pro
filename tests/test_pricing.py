@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from utils.pricing import (
+from optionlab.core.pricing import (
     binomial_american_call, check_put_call_parity, heston_price,
     merton_price, merton_greeks, heston_greeks, strike_sweep,
 )

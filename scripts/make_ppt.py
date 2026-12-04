@@ -42,7 +42,7 @@ SLIDES = [
      "  moneyness (S₀/K), correlation ρ, jump intensity λ, jump mean µ, jump volatility δ, vol-of-vol σᵥ.\n"
      "• Tornado sensitivity analysis ranks each factor's impact on price —\n"
      "  the quantitative counterpart of ML feature importance."),
-    ("Model Development", "• Modular engine (utils/pricing.py):\n"
+    ("Model Development", "• Modular engine (optionlab/core/pricing.py):\n"
      "  Heston MC simulator · Merton jump MC · finite-difference Greeks ·\n"
      "  CRR binomial American pricer · barrier payoff logic · parity checker.\n"
      "• Common random numbers used for greeks to reduce MC noise.\n"
@@ -57,7 +57,7 @@ SLIDES = [
      "• Call delta ≈ +0.53, put delta ≈ −0.46 (Heston) — economically sensible.\n"
      "• Price monotonic decreasing in strike; convexity as expected.\n"
      "• Fully reproducible via fixed seeds; unit tests pass."),
-    ("Live Demo Architecture", "• Streamlit multipage app (10 pages) → pricing engine (utils/pricing.py) → Plotly visuals.\n"
+    ("Live Demo Architecture", "• Streamlit multipage app (10 pages) → pricing engine (optionlab/core/pricing.py) → Plotly visuals.\n"
      "• Live market-data page: free key-less APIs, caching, auto-refresh, demo fallback.\n"
      "• Deploys to: Streamlit Cloud · Hugging Face Spaces · Railway · Render · Docker.\n"
      "• No paid APIs or secrets required."),
@@ -105,5 +105,5 @@ for i, (title, body) in enumerate(SLIDES):
     fr = fp.add_run(); fr.text = f"OptionLab Pro · Ajeet Kumar · MScFE 620 GWP#2 · Slide {i+1}/15"
     fr.font.size = Pt(10); fr.font.color.rgb = GRAY
 
-prs.save("ppt/OptionLab_Pro_Presentation.pptx")
-print("Saved ppt/OptionLab_Pro_Presentation.pptx with", len(prs.slides.__iter__.__self__._sldIdLst), "slides")
+prs.save("assets/presentation/OptionLab_Pro_Presentation.pptx")
+print("Saved assets/presentation/OptionLab_Pro_Presentation.pptx with", len(prs.slides.__iter__.__self__._sldIdLst), "slides")

@@ -7,19 +7,11 @@ from email.message import EmailMessage
 
 import streamlit as st
 
-from utils.theme import apply_theme, render_badge_bar
+from optionlab.config import GITHUB, LINKEDIN
 
-st.set_page_config(
-    page_title="About & Contact — OptionLab Pro",
-    page_icon="👨‍💻",
-    layout="wide",
-)
-apply_theme()
-render_badge_bar()
+
 st.title("👨‍💻 About & Contact")
 
-LINKEDIN = "https://www.linkedin.com/in/ajeek095/"
-GITHUB = "https://github.com/ajeetk095"
 PHOTO = "https://media.licdn.com/dms/image/v2/D5603AQHv97cmwfVvxQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1692917722661?e=1796256000&v=beta&t=rtYuIUh4p9Oh01mJNFIYKD-86EL0vjqA3UoFGVO640E"
 
 profile_col, contact_col = st.columns([1, 1], gap="large")

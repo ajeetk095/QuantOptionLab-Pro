@@ -2,11 +2,7 @@
 
 import streamlit as st
 
-from utils.theme import apply_theme, render_badge_bar
 
-st.set_page_config(page_title="Learn — OptionLab Pro", page_icon="🎓", layout="wide")
-apply_theme()
-render_badge_bar()
 st.title("🎓 Learn How This Model Works")
 st.caption("No prior quant background needed — every concept is explained from zero.")
 
@@ -58,7 +54,7 @@ with tab1:
 with tab2:
     st.markdown("### Step-by-step workflow")
     steps = [
-        ("📥 Input", "User sets S₀, K, r, σ, T and model parameters (ρ, ν₀, κ, θ or λ, µ, δ) in the sidebar."),
+        ("📥 Input", "User sets S₀, K, r, σ, T and model parameters (ρ, ν₀, κ, θ or λ, µ, δ) on the Simulation page."),
         ("⚙️ Processing", "The engine simulates 10,000–100,000 paths of the stock (and of variance for Heston) using Euler discretisation with correlated Brownian motions."),
         ("🎯 Prediction", "Terminal prices → payoffs → average → discount at e^(−rT) = fair option price."),
         ("📐 Sensitivities", "Finite-difference nudges of S₀ give Delta and Gamma; barriers are flagged by monitoring each path's max/min."),

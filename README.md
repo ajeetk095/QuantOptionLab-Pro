@@ -30,8 +30,8 @@ a 7-strike moneyness sweep, and barrier option path monitoring.
 
 | Page | Description |
 |---|---|
-| 🏠 Home | Hero, KPI highlights, why-it-matters |
-| ⚡ Live Simulation | Price options with your own parameters; payoff & path charts; strike sweep |
+| 🏠 Home | Overview dashboard: key metrics, last simulation, recent activity, insights |
+| ⚡ Simulation | Configure, validate and run pricing simulations (manual or live data); charts and CSV export |
 | 🔍 AI Explainability | Tornado sensitivity, Greeks vs spot, correlation impact, what-if scenarios |
 | 📡 Real-Time Data | Free key-less market APIs with caching, auto-refresh and demo fallback |
 | 🎓 Learn | Beginner-friendly explanation, workflow, architecture, FAQ |
@@ -70,7 +70,7 @@ streamlit run app.py
 Docker: `docker build -t optionlab-pro . && docker run -p 8501:8501 optionlab-pro`
 
 Full deployment guides (Streamlit Cloud, Hugging Face Spaces, Railway, Render, Replit,
-Docker): see [documentation/deployment.md](documentation/deployment.md).
+Docker): see [docs/deployment.md](docs/deployment.md).
 
 ## 🧱 Tech stack
 
@@ -79,28 +79,25 @@ Python · Streamlit · NumPy · Pandas · Plotly · Altair · Matplotlib · pyte
 ## 🏗️ Architecture
 
 ```
-Streamlit UI (10 pages) ──► utils/pricing.py ──► Monte Carlo engines
-        │                        │                  ├─ Heston Euler SV simulator
-        │                        │                  ├─ Merton compound-Poisson MC
-        │                        │                  ├─ Finite-difference Greeks
-        │                        │                  ├─ CRR binomial American pricer
-        │                        │                  └─ Barrier path monitoring
-        ├─► utils/market_data.py ──► Free APIs + demo fallback
-        └─► Plotly / Altair visualisation
+app.py (header · navigation · footer)
+  └─► views/*.py  (one module per page; page-specific controls live in-page)
+        ├─► optionlab/core/pricing.py      ──► Heston · Merton · Greeks · barriers · CRR tree
+        ├─► optionlab/services/*.py        ──► free market-data APIs + demo fallback
+        └─► optionlab/ui/*.py              ──► theme, layout (header/footer), shared components
 ```
 
 ## 📁 Project structure
 
 ```
 optionlab-pro/
-├── app.py                  # Home page (entry point)
-├── pages/                  # 10 multipage Streamlit pages
-├── utils/                  # pricing.py, market_data.py, theme.py
-├── reports/                # Original research report PDF
-├── ppt/                    # Generated 15-slide deck (PPTX + PDF)
-├── documentation/          # deployment.md
-├── tests/                  # pytest suite
-├── streamlit_config/       # .streamlit theme config
+├── app.py                # Entry point: header, navigation, footer
+├── optionlab/            # Package: config, core (pricing), services (data), ui, content
+├── views/                # Pages: home, simulation, explainability, market_data, learn, ...
+├── assets/               # reports/ and presentation/ (PDF, PPTX)
+├── docs/                 # deployment.md, assignment brief
+├── notebooks/            # Original research notebook
+├── scripts/ · tests/     # PPT generator · pytest suite
+├── .streamlit/           # Streamlit theme & server config
 ├── requirements.txt · runtime.txt · Dockerfile · Procfile
 └── README.md · LICENSE · .gitignore
 ```
@@ -117,7 +114,7 @@ actions taken based on this platform.
 
 **Ajeet Kumar** — M.Sc. Financial Engineering (WorldQuant University, 88%), M.Tech CSE (NSUT Delhi).
 Quantitative research & financial engineering · ajeetk095@gmail.com
-LinkedIn / GitHub: placeholders — add profile URLs in `pages/8_About_Developer.py`.
+LinkedIn / GitHub links are set in `optionlab/config.py`.
 
 ## 📚 References
 

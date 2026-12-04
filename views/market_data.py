@@ -7,12 +7,10 @@ import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
 
-from utils.theme import apply_theme, render_badge_bar
-from utils.market_data import fetch_daily_history, fetch_spot_price, DATA_SOURCE_NOTE
+from optionlab.services.market_data import (
+    DATA_SOURCE_NOTE, demo_history, fetch_daily_history, fetch_spot_price,
+)
 
-st.set_page_config(page_title="Real-Time Data — OptionLab Pro", page_icon="📡", layout="wide")
-apply_theme()
-render_badge_bar()
 st.title("📡 Real-Time Market Data")
 st.markdown(
     '<div class="section-note">Free, no-key public APIs (Yahoo Finance via <code>stooq</code>/ '
@@ -23,18 +21,12 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-c1, c2, c3 = st.columns(3)
-with c1:
-    ticker = st.text_input("Ticker", "AAPL", help="Any public equity, e.g. AAPL, MSFT, NVDA, ^GSPC")
-with c2:
-    history_days = st.slider("History (days)", 30, 365, 120, 30)
-with c3:
-    auto = st.checkbox("Auto-refresh every 60 s", value=False)
-
-if auto:
-    st_autorefresh = getattr(st, "autorefresh", None)
-    if st_autorefresh:
-        st_autorefresh(interval=60_000)
+with st.container(border=True):
+    c1, c2, c3 = st.columns([2, 2, 1], vertical_alignment="bottom")
+    ticker = c1.text_input("Ticker", "AAPL", help="Any public equity, e.g. AAPL, MSFT, NVDA, ^GSPC")
+    history_days = c2.slider("History (days)", 30, 365, 120, 30)
+    if c3.button("Refresh data", width="stretch"):
+        st.cache_data.clear()
 
 @st.cache_data(ttl=300, show_spinner=True)
 def cached_history(ticker: str, days: int):
@@ -52,12 +44,7 @@ try:
     demo_mode = False
 except Exception:
     demo_mode = True
-    # Deterministic demo data based on the research study parameters
-    rng = np.random.default_rng(42)
-    dates = pd.bdate_range(end=dt.date.today(), periods=history_days)
-    rets = rng.normal(0.0003, 0.35 / np.sqrt(252), history_days)
-    px = 80 * np.exp(np.cumsum(rets))
-    hist = pd.DataFrame({"date": dates, "close": px}).set_index("date")
+    hist = demo_history(history_days)
 
 st.markdown(f"**Mode:** {'🟡 Demo Mode (API unreachable — using study parameters)' if demo_mode else '🟢 Live data'}")
 
@@ -102,7 +89,7 @@ st.info(
     "💡 **Why this matters for the models:** the rolling-volatility chart shows volatility is NOT "
     "constant — it clusters and drifts, which is precisely what the Heston model captures. "
     "Occasional large daily moves (jumps) justify the Merton model. Plug the live σ above into "
-    "the Live Simulation page to price options on today's conditions."
+    "the Simulation page to price options on today's conditions."
 )
 
 st.markdown(f'<div class="section-note">{DATA_SOURCE_NOTE}</div>', unsafe_allow_html=True)

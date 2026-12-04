@@ -8,7 +8,7 @@ Design:
     returns None → callers show a visible "delayed/unavailable — demo mode" banner
     and fall back to the research study's parameters (S0=$80, σ=35%).
   * run_live_simulation                — Monte Carlo GBM (and Heston/Merton from
-    utils.pricing) seeded with the LIVE spot and realised volatility.
+    optionlab.core.pricing) seeded with the LIVE spot and realised volatility.
   * build_recommendations              — transparent, rule-labelled strategy cards.
 """
 
@@ -20,7 +20,7 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from utils.pricing import (
+from optionlab.core.pricing import (
     V0_Heston, KAPPA_Heston, THETA_Heston, SIGMA_V_Heston,
     MU_J_Merton, SIGMA_J_Merton, heston_price, merton_price,
     binomial_american_call,
@@ -139,10 +139,11 @@ def gbm_terminal_distribution(spot: float, sigma: float, r: float, T: float,
 
 
 def run_live_simulation(state: dict, horizon_months: int = 3,
-                        n_paths: int = 20_000, seed: int = 42) -> dict:
+                        n_paths: int = 20_000, seed: int = 42,
+                        strike: float | None = None) -> dict:
     """Full pricing run on the live (or demo) market state."""
     S, sig, r, T = state["spot"], state["sigma"], state["r"], horizon_months / 12
-    K = round(S, 2)  # ATM strike on today's live spot
+    K = round(strike if strike else S, 2)  # default: ATM on the live spot
     st_ = gbm_terminal_distribution(S, sig, r, T, n_paths, seed)
     ci_lo, ci_hi = float(np.percentile(st_, 5)), float(np.percentile(st_, 95))
 

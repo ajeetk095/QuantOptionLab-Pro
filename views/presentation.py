@@ -4,11 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from utils.theme import apply_theme, render_badge_bar
 
-st.set_page_config(page_title="Presentation — OptionLab Pro", page_icon="🎞️", layout="wide")
-apply_theme()
-render_badge_bar()
 
 st.title("🎞️ OptionLab Pro Presentation")
 st.caption("Beyond Black-Scholes — Stochastic Volatility & Jump-Diffusion Option Pricing")
@@ -20,9 +16,9 @@ st.markdown(
 
 project_root = Path(__file__).resolve().parents[1]
 assets = (
-    ("ppt/OptionLab_Pro_Presentation.pdf", "⬇️ Download presentation (PDF)", "application/pdf"),
+    ("assets/presentation/OptionLab_Pro_Presentation.pdf", "⬇️ Download presentation (PDF)", "application/pdf"),
     (
-        "ppt/OptionLab_Pro_Presentation.pptx",
+        "assets/presentation/OptionLab_Pro_Presentation.pptx",
         "⬇️ Download editable slides (PowerPoint)",
         "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     ),

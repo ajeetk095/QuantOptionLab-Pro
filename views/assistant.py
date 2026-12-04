@@ -2,11 +2,7 @@
 
 import streamlit as st
 
-from utils.theme import apply_theme, render_badge_bar
 
-st.set_page_config(page_title="AI Assistant — OptionLab Pro", page_icon="🤖", layout="wide")
-apply_theme()
-render_badge_bar()
 st.title("🤖 Ask the Model")
 st.markdown('<div class="section-note">A built-in, rule-based assistant trained on the '
             'project\u2019s research findings. Ask about prices, greeks, parity, barriers or '

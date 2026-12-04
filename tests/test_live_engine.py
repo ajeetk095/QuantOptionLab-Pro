@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from utils import live_engine as le
-from utils.live_engine import (
+from optionlab.services import live_engine as le
+from optionlab.services.live_engine import (
     DEMO_PARAMS, build_recommendations, get_market_state, gbm_terminal_distribution,
     realised_vol, run_live_simulation,
 )
