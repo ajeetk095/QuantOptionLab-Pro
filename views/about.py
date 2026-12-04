@@ -18,7 +18,22 @@ with profile_col:
     st.subheader("About the Developer")
     developer_photo = ASSETS_DIR / "ajeet_img.png"
     if developer_photo.is_file():
-        st.image(developer_photo, width=180, caption="Ajeet Kumar")
+        photo_col, _ = st.columns([1, 3])
+        with photo_col:
+            st.image(developer_photo, width=120, caption="Ajeet Kumar")
+        st.markdown(
+            """<style>
+            [alt="Ajeet Kumar"]{
+                width:120px !important;
+                height:120px !important;
+                object-fit:cover;
+                border-radius:50% !important;
+                border:3px solid var(--accent);
+                box-shadow:0 4px 14px rgba(0,0,0,.28);
+            }
+            </style>""",
+            unsafe_allow_html=True,
+        )
     else:
         st.info("Developer photo is not available in this deployment.")
 
