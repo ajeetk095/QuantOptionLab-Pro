@@ -43,7 +43,7 @@ if available:
                 data=asset.read(),
                 file_name=asset_path.name,
                 mime=mime_type,
-                use_container_width=True,
+                width="stretch",
             )
 else:
     st.warning("Presentation files are not included in this deployment.")

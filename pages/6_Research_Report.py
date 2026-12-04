@@ -26,13 +26,13 @@ with col1:
         with open("reports/GPW2_9450_report-1.pdf", "rb") as f:
             st.download_button("⬇️ Download full report (PDF)", f.read(),
                                "GPW2_9450_report.pdf", "application/pdf",
-                               use_container_width=True)
+                               width="stretch")
     except FileNotFoundError:
         st.info("Report PDF not bundled — see the project zip /reports folder.")
 with col2:
     summary_md = st.session_state.get("summary_md", SUMMARY_MD)
     st.download_button("⬇️ Download summary (Markdown)", summary_md.encode("utf-8"),
-                       "report_summary.md", "text/markdown", use_container_width=True)
+                       "report_summary.md", "text/markdown", width="stretch")
 
 st.subheader("Executive Summary")
 st.markdown(

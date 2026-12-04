@@ -15,7 +15,7 @@ apply_theme()
 render_badge_bar()
 st.title("📡 Real-Time Market Data")
 st.markdown(
-    '<div class="section-note">Free, no-key public APIs (Yahoo Finance via <code>stooq</code>/'
+    '<div class="section-note">Free, no-key public APIs (Yahoo Finance via <code>stooq</code>/ '
     '<code>yfinance</code>-free endpoints) feed the pricing engine with a live underlying price '
     'and historical volatility. Includes connectivity handling, caching and auto-refresh. '
     'If APIs are unreachable (e.g. sandboxed network), the page transparently falls back to '
@@ -85,7 +85,7 @@ fig.add_trace(go.Scatter(x=hist.index, y=hist["close"], name=f"{ticker} close",
                          line=dict(color="#6C5CE7", width=2)))
 fig.update_layout(height=420, title=f"{ticker} — closing price history ({history_days} trading days)",
                   xaxis_title="Date", yaxis_title="Price ($)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # volatility cone / rolling vol
 fig2 = go.Figure()
@@ -96,7 +96,7 @@ for w, color in [(21, "#00CEC9"), (63, "#6C5CE7")]:
 fig2.add_hline(y=ann_vol, line_dash="dash", annotation_text="Full-sample vol")
 fig2.update_layout(height=380, title="Rolling annualised volatility (stochastic-volatility evidence)",
                    xaxis_title="Date", yaxis_title="Annualised σ")
-st.plotly_chart(fig2, use_container_width=True)
+st.plotly_chart(fig2, width="stretch")
 
 st.info(
     "💡 **Why this matters for the models:** the rolling-volatility chart shows volatility is NOT "

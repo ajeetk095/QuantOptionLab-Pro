@@ -45,9 +45,9 @@ with profile_col:
     )
 
     b1, b2, b3 = st.columns(3)
-    b1.link_button("📧 Email", "mailto:ajeetk095@gmail.com", use_container_width=True)
-    b2.link_button("💼 LinkedIn", LINKEDIN, use_container_width=True)
-    b3.link_button("🐙 GitHub", GITHUB, use_container_width=True)
+    b1.link_button("📧 Email", "mailto:ajeetk095@gmail.com", width="stretch")
+    b2.link_button("💼 LinkedIn", LINKEDIN, width="stretch")
+    b3.link_button("🐙 GitHub", GITHUB, width="stretch")
 
 with contact_col:
     st.subheader("Contact")
@@ -58,7 +58,7 @@ with contact_col:
         email = st.text_input("Email")
         subject = st.text_input("Subject")
         message = st.text_area("Message", height=180)
-        submitted = st.form_submit_button("Send Message", use_container_width=True)
+        submitted = st.form_submit_button("Send Message", width="stretch")
 
     if submitted:
         errors = []
